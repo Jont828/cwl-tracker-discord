@@ -1,0 +1,580 @@
+{
+  "clanTag": "#JYVRY0L",
+  "updatedAt": "2026-12-08T21:56:27.137Z",
+  "seasons": [
+    {
+      "id": "2026-12-01",
+      "startTime": "2026-12-01T23:23:23.000Z",
+      "state": "inWar",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 20,
+      "ourWarsStored": 5,
+      "file": "seasons/2026-12-01.json",
+      "fetchedAt": "2026-12-08T21:56:27.137Z"
+    },
+    {
+      "id": "2026-11-02",
+      "startTime": "2026-11-02T00:50:08.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000017,
+        "name": "Champion League II"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-11-02.json",
+      "fetchedAt": "2026-12-08T21:56:27.136Z"
+    },
+    {
+      "id": "2026-10-02",
+      "startTime": "2026-10-02T01:56:18.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000017,
+        "name": "Champion League II"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-10-02.json",
+      "fetchedAt": "2026-12-08T21:56:27.134Z"
+    },
+    {
+      "id": "2026-09-02",
+      "startTime": "2026-09-02T05:13:24.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000018,
+        "name": "Champion League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-09-02.json",
+      "fetchedAt": "2026-12-08T21:56:27.133Z"
+    },
+    {
+      "id": "2026-08-02",
+      "startTime": "2026-08-02T01:19:07.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000017,
+        "name": "Champion League II"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-08-02.json",
+      "fetchedAt": "2026-12-08T21:56:27.131Z"
+    },
+    {
+      "id": "2026-07-01",
+      "startTime": "2026-07-01T22:10:50.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-07-01.json",
+      "fetchedAt": "2026-12-08T21:56:27.130Z"
+    },
+    {
+      "id": "2026-06-16",
+      "startTime": "2026-06-16T22:43:06.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-06-16.json",
+      "fetchedAt": "2026-12-08T21:56:27.127Z"
+    },
+    {
+      "id": "2026-06",
+      "startTime": "2026-06-01T23:55:53.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-06.json",
+      "fetchedAt": "2026-12-08T21:56:27.128Z"
+    },
+    {
+      "id": "2026-05",
+      "startTime": "2026-05-02T03:34:00.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-05.json",
+      "fetchedAt": "2026-12-08T21:56:27.125Z"
+    },
+    {
+      "id": "2026-04",
+      "startTime": "2026-04-02T01:07:37.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-04.json",
+      "fetchedAt": "2026-12-08T21:56:27.124Z"
+    },
+    {
+      "id": "2026-03",
+      "startTime": "2026-03-02T03:07:14.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-03.json",
+      "fetchedAt": "2026-12-08T21:56:27.122Z"
+    },
+    {
+      "id": "2026-02",
+      "startTime": "2026-02-01T22:02:37.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-02.json",
+      "fetchedAt": "2026-12-08T21:56:27.120Z"
+    },
+    {
+      "id": "2026-01",
+      "startTime": "2026-01-01T22:32:55.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2026-01.json",
+      "fetchedAt": "2026-12-08T21:56:27.119Z"
+    },
+    {
+      "id": "2025-12",
+      "startTime": "2025-12-02T00:01:37.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-12.json",
+      "fetchedAt": "2026-12-08T21:56:27.117Z"
+    },
+    {
+      "id": "2025-11",
+      "startTime": "2025-11-01T21:47:16.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-11.json",
+      "fetchedAt": "2026-12-08T21:56:27.116Z"
+    },
+    {
+      "id": "2025-10",
+      "startTime": "2025-10-01T21:28:36.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-10.json",
+      "fetchedAt": "2026-12-08T21:56:27.114Z"
+    },
+    {
+      "id": "2025-09",
+      "startTime": "2025-09-01T21:19:54.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-09.json",
+      "fetchedAt": "2026-12-08T21:56:27.112Z"
+    },
+    {
+      "id": "2025-08",
+      "startTime": "2025-08-01T22:35:27.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-08.json",
+      "fetchedAt": "2026-12-08T21:56:27.110Z"
+    },
+    {
+      "id": "2025-07",
+      "startTime": "2025-07-01T21:15:05.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-07.json",
+      "fetchedAt": "2026-12-08T21:56:27.109Z"
+    },
+    {
+      "id": "2025-06",
+      "startTime": "2025-06-01T21:04:42.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-06.json",
+      "fetchedAt": "2026-12-08T21:56:27.107Z"
+    },
+    {
+      "id": "2025-05",
+      "startTime": "2025-05-01T22:19:37.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 25,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-05.json",
+      "fetchedAt": "2026-12-08T21:56:27.106Z"
+    },
+    {
+      "id": "2025-04",
+      "startTime": "2025-04-01T22:25:06.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 21,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-04.json",
+      "fetchedAt": "2026-12-08T21:56:27.104Z"
+    },
+    {
+      "id": "2025-03",
+      "startTime": "2025-03-02T00:47:05.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-03.json",
+      "fetchedAt": "2026-12-08T21:56:27.102Z"
+    },
+    {
+      "id": "2025-02",
+      "startTime": "2025-02-02T02:08:58.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-02.json",
+      "fetchedAt": "2026-12-08T21:56:27.101Z"
+    },
+    {
+      "id": "2025-01",
+      "startTime": "2025-01-01T22:07:39.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2025-01.json",
+      "fetchedAt": "2026-12-08T21:56:27.099Z"
+    },
+    {
+      "id": "2024-12",
+      "startTime": "2024-12-02T04:29:41.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2024-12.json",
+      "fetchedAt": "2026-12-08T21:56:27.098Z"
+    },
+    {
+      "id": "2024-11",
+      "startTime": "2024-11-01T22:59:35.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 22,
+      "ourWarsStored": 6,
+      "file": "seasons/2024-11.json",
+      "fetchedAt": "2026-12-08T21:56:27.097Z"
+    },
+    {
+      "id": "2024-10",
+      "startTime": "2024-10-01T21:09:15.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 21,
+      "ourWarsStored": 6,
+      "file": "seasons/2024-10.json",
+      "fetchedAt": "2026-12-08T21:56:27.095Z"
+    },
+    {
+      "id": "2024-09",
+      "startTime": "2024-09-01T23:57:56.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2024-09.json",
+      "fetchedAt": "2026-12-08T21:56:27.094Z"
+    },
+    {
+      "id": "2024-08",
+      "startTime": "2024-08-01T21:52:28.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2024-08.json",
+      "fetchedAt": "2026-12-08T21:56:27.092Z"
+    },
+    {
+      "id": "2024-07",
+      "startTime": "2024-07-01T21:35:10.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2024-07.json",
+      "fetchedAt": "2026-12-08T21:56:27.091Z"
+    },
+    {
+      "id": "2024-06",
+      "startTime": "2024-06-01T21:11:24.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2024-06.json",
+      "fetchedAt": "2026-12-08T21:56:27.089Z"
+    },
+    {
+      "id": "2024-05",
+      "startTime": "2024-05-01T21:55:24.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000016,
+        "name": "Champion League III"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2024-05.json",
+      "fetchedAt": "2026-12-08T21:56:27.088Z"
+    },
+    {
+      "id": "2024-04",
+      "startTime": "2024-04-01T21:55:21.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2024-04.json",
+      "fetchedAt": "2026-12-08T21:56:27.087Z"
+    },
+    {
+      "id": "2024-03",
+      "startTime": "2024-03-01T23:01:02.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000014,
+        "name": "Master League II"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2024-03.json",
+      "fetchedAt": "2026-12-08T21:56:27.084Z"
+    },
+    {
+      "id": "2024-02",
+      "startTime": "2024-02-01T22:00:57.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 12,
+      "ourWarsStored": 5,
+      "file": "seasons/2024-02.json",
+      "fetchedAt": "2026-12-08T21:56:27.083Z"
+    },
+    {
+      "id": "2024-01",
+      "startTime": "2024-01-01T22:14:28.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2024-01.json",
+      "fetchedAt": "2026-12-08T21:56:27.082Z"
+    },
+    {
+      "id": "2023-12",
+      "startTime": "2023-12-01T23:23:51.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2023-12.json",
+      "fetchedAt": "2026-12-08T21:56:27.080Z"
+    },
+    {
+      "id": "2023-11",
+      "startTime": "2023-11-01T21:01:32.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2023-11.json",
+      "fetchedAt": "2026-12-08T21:56:27.079Z"
+    },
+    {
+      "id": "2023-10",
+      "startTime": "2023-10-01T21:09:23.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000015,
+        "name": "Master League I"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2023-10.json",
+      "fetchedAt": "2026-12-08T21:56:27.077Z"
+    },
+    {
+      "id": "2023-09",
+      "startTime": "2023-09-01T21:01:09.000Z",
+      "state": "ended",
+      "league": {
+        "id": 48000000,
+        "name": "Unranked"
+      },
+      "warSize": 15,
+      "warsStored": 28,
+      "ourWarsStored": 7,
+      "file": "seasons/2023-09.json",
+      "fetchedAt": "2026-12-08T21:56:27.069Z"
+    }
+  ]
+}
