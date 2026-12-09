@@ -1,6 +1,6 @@
 {
   "clanTag": "#JYVRY0L",
-  "updatedAt": "2026-12-08T21:56:27.137Z",
+  "updatedAt": "2026-12-09T02:21:27.036Z",
   "seasons": [
     {
       "id": "2026-12-01",
@@ -11,10 +11,10 @@
         "name": "Champion League III"
       },
       "warSize": 15,
-      "warsStored": 20,
-      "ourWarsStored": 5,
+      "warsStored": 24,
+      "ourWarsStored": 6,
       "file": "seasons/2026-12-01.json",
-      "fetchedAt": "2026-12-08T21:56:27.137Z"
+      "fetchedAt": "2026-12-09T02:21:27.036Z"
     },
     {
       "id": "2026-11-02",
