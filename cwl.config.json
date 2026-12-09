@@ -1,0 +1,8 @@
+{
+  "$comment": "Clan + analysis settings. Thresholds are documented in src/core/config.ts.",
+  "clanTag": "#JYVRY0L",
+  "clanName": "Reddit Alpha",
+  "eligibleMinTH": 19,
+  "siteUrl": "https://jont828.github.io/cwl-tracker-discord/",
+  "timezone": "America/New_York"
+}

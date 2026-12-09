@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+# Built analytics snapshot (generated in CI and deployed to Pages; not committed)
+public/data/
+src/web/public/data/
+# Collector outputs that are rebuilt on every run (not committed): the live copy of the current season
+# (official API) and the clan meta (ClashKing member list + current-war pointer)
+data/live.json
+data/meta.json
+data/*.tmp-*

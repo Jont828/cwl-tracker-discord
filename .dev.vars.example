@@ -1,0 +1,25 @@
+# Copy to .dev.vars (git-ignored) and fill in. Used by `npm run worker:dev` (local Worker)
+# and `npm run register` (slash-command registration). Never commit real values.
+# For the deployed Worker, set DISCORD_PUBLIC_KEY, DISCORD_APPLICATION_ID and (optional) COC_API_TOKEN and
+# GH_DISPATCH_TOKEN with `npx wrangler secret put <NAME>` — never DISCORD_BOT_TOKEN (see below).
+
+# Discord Developer Portal → your app → General Information
+DISCORD_APPLICATION_ID=
+DISCORD_PUBLIC_KEY=
+# Discord Developer Portal → your app → Bot → Reset Token.
+# Only for `npm run register`, which you run locally. Do NOT set it as a Worker secret: the Worker never uses it,
+# and a leaked Worker secret would then be a working bot token. If an older setup stored it on the Worker, remove it:
+#   npx wrangler secret delete DISCORD_BOT_TOKEN
+DISCORD_BOT_TOKEN=
+# Server to register /cwl in (instant updates). Empty = register globally.
+# Discord → User Settings → Advanced → Developer Mode, then right-click the server → Copy Server ID.
+DISCORD_GUILD_ID=
+
+# Optional: official Clash of Clans API token (key allow-listed for 45.79.218.79, the RoyaleAPI proxy).
+COC_API_TOKEN=
+
+# Optional: fine-grained GitHub token for this repo only, with "Actions: Read and write" and nothing else.
+# With it, the Worker's cron trigger (every 30 minutes on days 1–12 of the month, while CWL runs) starts the
+# "Update data & deploy dashboard" workflow right away instead of waiting for GitHub's often-late schedule.
+# Locally: `npx wrangler dev --test-scheduled` really dispatches the workflow. See docs/SETUP.md step (d).
+GH_DISPATCH_TOKEN=
