@@ -1,0 +1,39 @@
+// Cloudflare Worker for the /cwl Discord bot (HTTP interactions; no gateway connection).
+// Deploy: npm run worker:deploy   ·   Local: npm run worker:dev (reads .dev.vars)   ·   Logs: npx wrangler tail
+//
+// Secrets — set once per Worker, never commit them (see docs/SETUP.md):
+//   npx wrangler secret put DISCORD_PUBLIC_KEY       Developer Portal → General Information → Public Key
+//   npx wrangler secret put DISCORD_APPLICATION_ID   Developer Portal → General Information → Application ID
+//   npx wrangler secret put COC_API_TOKEN            developer.clashofclans.com key for IP 45.79.218.79 (optional: live data)
+//   npx wrangler secret put GH_DISPATCH_TOKEN        fine-grained GitHub token, this repo only, "Actions: Read and write"
+//                                                    (optional: the cron below then refreshes the data every 30 min)
+// The Discord bot token is NOT a Worker secret: the Worker never uses it. Keep it in .dev.vars for `npm run register`.
+// An older setup stored it here; remove it with: npx wrangler secret delete DISCORD_BOT_TOKEN
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cwl-tracker-bot",
+  "main": "src/worker/index.ts",
+  // Newest date the bundled runtime (wrangler 4.170) supports.
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true
+  },
+  // Every 30 minutes on days 1-12 of each month (CWL runs early in the month): dispatch the data workflow,
+  // because GitHub's own schedule is often late. Does nothing unless GH_DISPATCH_TOKEN is set.
+  "triggers": {
+    "crons": ["*/30 * 1-12 * *"]
+  },
+  "vars": {
+    // Dashboard (GitHub Pages): links + data/snapshot.json.
+    "SITE_URL": "https://jont828.github.io/cwl-tracker-discord/",
+    "CLAN_TAG": "#JYVRY0L",
+    // RoyaleAPI proxy for the official Clash of Clans API (Workers have no fixed IP to allow-list).
+    "COC_API_BASE_URL": "https://cocproxy.royaleapi.dev/v1",
+    // Repository whose .github/workflows/update-data.yml the cron trigger dispatches.
+    "GH_REPO": "Jont828/cwl-tracker-discord"
+    // Optional: answer only in these Discord servers (comma-separated server ids; see docs/SETUP.md step g), e.g.
+    // "ALLOWED_GUILD_IDS": "123456789012345678"
+  }
+}

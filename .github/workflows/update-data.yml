@@ -1,0 +1,214 @@
+# Collects CWL data (ClashKing history + optional official-API live data), commits new history,
+# builds the analytics snapshot + dashboard and deploys them to GitHub Pages.
+# The Discord bot (Cloudflare Worker) reads <site>/data/snapshot.json, so this also refreshes the bot.
+#
+# Three jobs, so third-party code never runs next to a token that can push:
+#   update  read-only. npm ci (dependency install scripts), the collector and the builds. Hands changed data to
+#           `commit` as an artifact and the site to `deploy` as the Pages artifact.
+#   commit  contents: write. Runs only git (no npm): commits the refreshed data/seasons + data/index.json.
+#   deploy  pages: write. Publishes the site (main only).
+name: Update data & deploy dashboard
+
+on:
+  schedule:
+    # Twice an hour, off the top of the hour (GitHub delays :00 schedules under load).
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "data/**"
+      - "scripts/**"
+      - "package*.json"
+      - "cwl.config.json"
+      - ".github/workflows/update-data.yml"
+
+# One run at a time for the whole pipeline (data commit + Pages deploy). Queued runs wait; nothing is
+# cancelled mid-commit or mid-deploy.
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Collect data & build site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: read # configure-pages reads the Pages settings
+    outputs:
+      base-sha: ${{ steps.data.outputs.base-sha }}
+      data-changed: ${{ steps.data.outputs.changed }}
+      deploy: ${{ steps.gate.outputs.deploy }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # The branch head when the job starts, not the commit that triggered the run: a run that waited in the
+          # concurrency queue builds on the data the run before it committed.
+          ref: ${{ github.ref }}
+          # Nothing in this job pushes; keep no token in .git for npm scripts or builds to find.
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Collect CWL data
+        id: collect
+        # Exits 0 when ClashKing or the official API is down (warnings, step outputs clashking=… and live=…).
+        run: npm run collect
+        env:
+          # Optional. Without it only ClashKing history is used (no live battle-day data).
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+          COC_API_BASE_URL: ${{ vars.COC_API_BASE_URL || 'https://cocproxy.royaleapi.dev/v1' }}
+
+      - name: Check for data changes
+        id: data
+        run: |
+          set -euo pipefail
+          echo "base-sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          for p in data/seasons data/index.json; do
+            if [ -e "$p" ]; then git add --all -- "$p"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --cached --stat
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Hand the data to the commit job
+        if: steps.data.outputs.changed == 'true'
+        # A failed hand-over fails the commit job (visible), not the site build and deploy.
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cwl-data
+          path: |
+            data/seasons
+            data/index.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+      - name: Decide whether to rebuild the site
+        id: gate
+        env:
+          CLASHKING: ${{ steps.collect.outputs.clashking }}
+          LIVE: ${{ steps.collect.outputs.live }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # Without ClashKing this run has no member list or war pointer (data/meta.json is not kept between runs),
+          # so a rebuilt site would be worse than the deployed one, unless it brings live data or new code (a push).
+          if [ "$CLASHKING" = "unavailable" ] && [ "$LIVE" != "yes" ] && [ "$EVENT" != "push" ]; then
+            echo "::warning title=Site not rebuilt::ClashKing was unavailable and there is no live data, so the deployed site is kept as it is. The next run retries."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build analytics snapshot
+        if: steps.gate.outputs.deploy == 'true'
+        run: npm run snapshot
+
+      - name: Build dashboard
+        if: steps.gate.outputs.deploy == 'true'
+        run: npm run web:build
+
+      - name: Check the bot's snapshot is in the site
+        if: steps.gate.outputs.deploy == 'true'
+        run: |
+          if [ ! -f dist/web/data/snapshot.json ]; then
+            echo "::warning title=Snapshot missing::dist/web/data/snapshot.json was not produced; the Discord bot reads <site>/data/snapshot.json."
+          fi
+
+      - name: Configure GitHub Pages
+        if: steps.gate.outputs.deploy == 'true'
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        if: steps.gate.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/web
+
+  commit:
+    name: Commit refreshed data
+    needs: update
+    # Also after a failed site build: the collected data is valid on its own.
+    if: ${{ !cancelled() && needs.update.outputs.data-changed == 'true' && github.ref_type == 'branch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the refreshed data
+    steps:
+      - name: Checkout the commit the data was collected on
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.update.outputs.base-sha }}
+
+      - name: Get the refreshed data
+        uses: actions/download-artifact@v4
+        with:
+          name: cwl-data
+          path: data
+
+      - name: Commit and push
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git add --all -- data/seasons data/index.json
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "chore(data): refresh CWL data [skip ci]"
+          for attempt in 1 2 3; do
+            if git push --quiet origin "HEAD:refs/heads/${BRANCH}"; then
+              echo "Pushed data changes to ${BRANCH}."
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}/3): replaying this run's data on the latest ${BRANCH} and retrying..."
+            sleep $((attempt * 5))
+            # This run's data is the freshest, so it wins conflicts (index.json, single-line season files). During a
+            # rebase "theirs" is the commit being replayed: ours.
+            if ! { git fetch --quiet origin "${BRANCH}" && git rebase --quiet -X theirs FETCH_HEAD; }; then
+              git rebase --abort || true
+              break
+            fi
+          done
+          echo "::warning title=Data not committed::Could not push the refreshed data to ${BRANCH}. The next run will collect it again and retry; the site deploy does not depend on this."
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: update
+    # Pages deploys only from main (workflow_dispatch on another branch still refreshes data), and only when the
+    # update job built a site (see "Decide whether to rebuild the site").
+    if: github.ref == 'refs/heads/main' && needs.update.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

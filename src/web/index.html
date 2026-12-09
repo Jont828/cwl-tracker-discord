@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Clan War League tracker: difficulty-adjusted ratings, standings, war reviews and targeting strategy." />
+    <title>CWL tracker</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply a saved theme before first paint (no flash). Storage can be unavailable; then follow the OS.
+      try {
+        var t = localStorage.getItem('cwl-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This dashboard needs JavaScript. The raw data is at <a href="./data/snapshot.json">data/snapshot.json</a>.</noscript>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

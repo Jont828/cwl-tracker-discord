@@ -1,0 +1,48 @@
+# Pull requests and pushes to branches other than main: typecheck, tests, dashboard build and a
+# Worker bundle check (wrangler dry run, no Cloudflare account needed).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build dashboard
+        run: npm run web:build
+
+      - name: Bundle Worker (dry run)
+        run: npx wrangler deploy --dry-run --outdir dist/worker
+        env:
+          WRANGLER_SEND_METRICS: "false"
