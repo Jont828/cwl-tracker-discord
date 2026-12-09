@@ -300,9 +300,13 @@ describe('behaviour on the stored history', () => {
     defenderRankPct: (rank - 1) / (size - 1),
   });
 
-  it(`fits all ${ds.attacks.length} stored attacks in < 1.5 s`, () => {
+  // Wall-clock guard against pathological slowdowns only: the fit runs once per collector run in CI (~0.25 s on a
+  // laptop, ~1.5 s on a shared GitHub runner while other test files compete for CPU), never in the Worker.
+  // A tight budget here flaked on CI (1510 ms vs 1500), so keep generous headroom.
+  const FIT_BUDGET_MS = 5000;
+  it(`fits all ${ds.attacks.length} stored attacks in < ${FIT_BUDGET_MS / 1000} s`, () => {
     expect(params.fitInfo.converged).toBe(true);
-    expect(fitMs).toBeLessThan(1500);
+    expect(fitMs).toBeLessThan(FIT_BUDGET_MS);
   });
 
   it('hitting a higher TH is harder (AttackRecord.thDiff > 0), a lower TH easier', () => {
