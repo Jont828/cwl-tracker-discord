@@ -1,20 +1,20 @@
 {
   "clanTag": "#JYVRY0L",
-  "updatedAt": "2026-12-09T02:21:27.036Z",
+  "updatedAt": "2026-12-10T05:54:58.942Z",
   "seasons": [
     {
       "id": "2026-12-01",
       "startTime": "2026-12-01T23:23:23.000Z",
-      "state": "inWar",
+      "state": "ended",
       "league": {
         "id": 48000016,
         "name": "Champion League III"
       },
       "warSize": 15,
-      "warsStored": 24,
-      "ourWarsStored": 6,
+      "warsStored": 28,
+      "ourWarsStored": 7,
       "file": "seasons/2026-12-01.json",
-      "fetchedAt": "2026-12-09T02:21:27.036Z"
+      "fetchedAt": "2026-12-10T05:54:58.942Z"
     },
     {
       "id": "2026-11-02",
